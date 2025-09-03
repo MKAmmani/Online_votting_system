@@ -47,7 +47,7 @@ class VoterAuthController extends Controller
 
         if ($voter->is_voted) {
             Log::info('Voter already voted', ['voter_id' => $voter->id]);
-            return redirect()->route('voter.results')->with('error', 'You have already voted.');
+            return redirect()->route('election.results')->with('error', 'You have already voted.');
         }
 
         // Log in using voter guard
